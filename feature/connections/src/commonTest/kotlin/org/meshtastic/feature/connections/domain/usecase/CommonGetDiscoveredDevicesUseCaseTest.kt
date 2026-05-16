@@ -127,7 +127,7 @@ class CommonGetDiscoveredDevicesUseCaseTest {
                 networkRepository = networkRepository,
             )
 
-        recentAddressesFlow.value = listOf(RecentAddress("tMeshtastic_1234", "Meshtastic_1234"))
+        recentAddressesFlow.value = listOf(RecentAddress("tMeshfrisa_1234", "Meshfrisa_1234"))
 
         useCase.invoke(showMock = false).test {
             val result = awaitItem()
@@ -144,7 +144,7 @@ class CommonGetDiscoveredDevicesUseCaseTest {
         val testNode = TestDataFactory.createTestNode(num = 1, userId = "!test1234")
         nodeRepository.setNodes(listOf(testNode))
 
-        recentAddressesFlow.value = listOf(RecentAddress("tMeshtastic_1234", "Meshtastic_1234"))
+        recentAddressesFlow.value = listOf(RecentAddress("tMeshfrisa_1234", "Meshfrisa_1234"))
 
         useCase.invoke(showMock = false).test {
             val result = awaitItem()
@@ -177,7 +177,7 @@ class CommonGetDiscoveredDevicesUseCaseTest {
         resolvedServicesFlow.value =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic_1234",
+                    name = "Meshfrisa_1234",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("id" to "!1234".encodeToByteArray(), "shortname" to "Mesh".encodeToByteArray()),
@@ -212,7 +212,7 @@ class CommonGetDiscoveredDevicesUseCaseTest {
         resolvedServicesFlow.value =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic_1234",
+                    name = "Meshfrisa_1234",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("id" to "!1234".encodeToByteArray(), "shortname" to "Mesh".encodeToByteArray()),

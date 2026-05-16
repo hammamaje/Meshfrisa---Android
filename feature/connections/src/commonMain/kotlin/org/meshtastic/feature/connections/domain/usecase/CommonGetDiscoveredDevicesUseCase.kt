@@ -49,7 +49,7 @@ class CommonGetDiscoveredDevicesUseCase(
                     tcpServices,
                     recentList,
                 ->
-                val defaultName = runCatching { getString(Res.string.meshtastic) }.getOrDefault("Meshtastic")
+                val defaultName = runCatching { getString(Res.string.meshtastic) }.getOrDefault("Meshfrisa")
                 processTcpServices(tcpServices, recentList, defaultName)
             }
 

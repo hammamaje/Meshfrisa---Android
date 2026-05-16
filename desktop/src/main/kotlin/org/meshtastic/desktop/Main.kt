@@ -91,7 +91,7 @@ private fun classpathPainterResource(path: String): Painter {
 
 @Suppress("LongMethod", "CyclomaticComplexMethod")
 fun main(args: Array<String>) = application(exitProcessOnExit = false) {
-    Logger.i { "Meshtastic Desktop — Starting" }
+    Logger.i { "Meshfrisa Desktop — Starting" }
 
     val koinApp = remember { startKoin { modules(desktopPlatformModule(), desktopModule()) } }
     val systemLocale = remember { Locale.getDefault() }
@@ -187,10 +187,10 @@ fun main(args: Array<String>) = application(exitProcessOnExit = false) {
     Tray(
         state = trayState,
         icon = trayIcon,
-        tooltip = "Meshtastic Desktop",
+        tooltip = "Meshfrisa Desktop",
         onAction = { isAppVisible = true },
         menu = {
-            Item("Show Meshtastic", onClick = { isAppVisible = true })
+            Item("Show Meshfrisa", onClick = { isAppVisible = true })
             Item("Quit", onClick = ::exitApplication)
         },
     )
@@ -201,7 +201,7 @@ fun main(args: Array<String>) = application(exitProcessOnExit = false) {
 
         Window(
             onCloseRequest = { isAppVisible = false },
-            title = "Meshtastic Desktop",
+            title = "Meshfrisa Desktop",
             icon = appIcon,
             state = windowState,
             onPreviewKeyEvent = { event ->

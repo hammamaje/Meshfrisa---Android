@@ -118,7 +118,7 @@ class NodePreviewParameterProvider : PreviewParameterProvider<Node> {
     private val unknown =
         donaldDuck.copy(
             user =
-            User(id = "myId", long_name = "Meshtastic myId", short_name = "myId", hw_model = HardwareModel.UNSET),
+            User(id = "myId", long_name = "Meshfrisa myId", short_name = "myId", hw_model = HardwareModel.UNSET),
             environmentMetrics = EnvironmentMetrics(),
             paxcounter = Paxcount(),
         )

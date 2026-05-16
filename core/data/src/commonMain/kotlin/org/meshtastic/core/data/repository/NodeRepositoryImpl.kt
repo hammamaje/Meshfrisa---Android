@@ -151,7 +151,7 @@ class NodeRepositoryImpl(
             if (userId == DataPacket.ID_LOCAL) {
                 ourNodeInfo.value?.user?.long_name ?: "Local"
             } else {
-                "Meshtastic ${userId.takeLast(n = 4)}"
+                "Meshfrisa ${userId.takeLast(n = 4)}"
             },
             short_name =
             if (userId == DataPacket.ID_LOCAL) {

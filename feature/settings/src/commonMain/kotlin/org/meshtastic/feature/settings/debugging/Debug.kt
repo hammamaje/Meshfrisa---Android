@@ -176,7 +176,7 @@ fun DebugScreen(onNavigateUp: () -> Unit, viewModel: DebugViewModel) {
                             }
                             val timestamp =
                                 fromEpochMilliseconds(nowMillis).toLocalDateTime(TimeZone.UTC).format(format)
-                            val fileName = "meshtastic_debug_$timestamp.txt"
+                            val fileName = "meshfrisa_debug_$timestamp.txt"
                             exportLogsLauncher(fileName)
                         },
                     )

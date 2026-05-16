@@ -185,7 +185,7 @@ interface MapTileProviderPrefs {
 interface RadioPrefs {
     val devAddr: StateFlow<String?>
 
-    /** The persisted user-visible name of the connected device (e.g. "Meshtastic_1234"). */
+    /** The persisted user-visible name of the connected device (e.g. "Meshfrisa_1234"). */
     val devName: StateFlow<String?>
 
     fun setDevAddr(address: String?)

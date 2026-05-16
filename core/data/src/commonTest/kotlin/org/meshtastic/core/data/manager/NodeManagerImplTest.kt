@@ -56,7 +56,7 @@ class NodeManagerImplTest {
 
         assertNotNull(result)
         assertEquals(nodeNum, result.num)
-        assertTrue(result.user.long_name.startsWith("Meshtastic"))
+        assertTrue(result.user.long_name.startsWith("Meshfrisa"))
         assertEquals(DataPacket.nodeNumToDefaultId(nodeNum), result.user.id)
     }
 
@@ -70,7 +70,7 @@ class NodeManagerImplTest {
         nodeManager.updateNode(nodeNum) { it.copy(user = existingUser) }
 
         val incomingDefaultUser =
-            User(id = "!12345678", long_name = "Meshtastic 5678", short_name = "5678", hw_model = HardwareModel.UNSET)
+            User(id = "!12345678", long_name = "Meshfrisa 5678", short_name = "5678", hw_model = HardwareModel.UNSET)
 
         nodeManager.handleReceivedUser(nodeNum, incomingDefaultUser)
 

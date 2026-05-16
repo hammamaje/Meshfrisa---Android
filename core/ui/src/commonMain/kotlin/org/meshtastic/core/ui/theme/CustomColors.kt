@@ -21,10 +21,10 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-val MeshtasticGreen = Color(0xFF67EA94)
-val MeshtasticAlt = Color(0xFF2C2D3C)
-val HyperlinkBlue = Color(0xFF43C3B0)
-val AnnotationColor = Color(0xFF039BE5)
+val MeshtasticGreen = Color(0xFFE86A00)
+val MeshtasticAlt = Color(0xFF3C2415)
+val HyperlinkBlue = Color(0xFFE07830)
+val AnnotationColor = Color(0xFFE07830)
 
 object TracerouteColors {
     // High-contrast pair that stays legible on light/dark tiles and for most color-blind users.

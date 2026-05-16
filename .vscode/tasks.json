@@ -1,0 +1,146 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "assemble fdroid release",
+			"type": "shell",
+			"command": "C:\\Users\\Administrator\\Meshtastic-Android\\gradlew.bat",
+			"args": [
+				"assembleFdroidRelease",
+				"--no-configuration-cache"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "gradle version log",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"set JAVA_HOME=C:\\Program Files\\Microsoft\\jdk-21.0.10.7-hotspot && set PATH=%JAVA_HOME%\\bin;%PATH% && cd /d C:\\Users\\Administrator\\Meshtastic-Android && gradlew.bat -version > gradle-version.log 2>&1"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "gradle version log fixed",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"set \"JAVA_HOME=C:\\Program Files\\Microsoft\\jdk-21.0.10.7-hotspot\" && set \"PATH=%JAVA_HOME%\\bin;%PATH%\" && cd /d C:\\Users\\Administrator\\Meshtastic-Android && gradlew.bat -version > gradle-version.log 2>&1"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "detect java homes",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/c",
+				"dir \"C:\\Program Files\\Microsoft\" /ad /b > java-homes.log 2>&1"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "detect java homes ps",
+			"type": "shell",
+			"command": "Get-ChildItem",
+			"args": [
+				"\"C:\\Program Files\\Microsoft\"",
+				"-Directory",
+				"|",
+				"Select-Object",
+				"-ExpandProperty",
+				"Name",
+				">",
+				"java-homes.log"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "list program files",
+			"type": "shell",
+			"command": "Get-ChildItem",
+			"args": [
+				"\"C:\\Program Files\"",
+				"-Directory",
+				"|",
+				"Select-Object",
+				"-ExpandProperty",
+				"Name",
+				">",
+				"program-files.log"
+			],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "list program files fixed",
+			"type": "shell",
+			"command": "Get-ChildItem 'C:\\Program Files' -Directory | Select-Object -ExpandProperty Name | Out-File 'program-files.log'",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "list microsoft dir",
+			"type": "shell",
+			"command": "Get-ChildItem 'C:\\Program Files\\Microsoft' -Directory | Select-Object -ExpandProperty Name | Out-File 'microsoft-dirs.log'",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "java version direct",
+			"type": "shell",
+			"command": "& 'C:\\Program Files\\Microsoft\\jdk-21.0.10.7-hotspot\\bin\\java.exe' -version 2>&1 | Out-File 'java-version.log'",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "java version cmd quoted",
+			"type": "shell",
+			"command": "cmd /c \"\\\"C:\\Program Files\\Microsoft\\jdk-21.0.10.7-hotspot\\bin\\java.exe\\\" -version > java-version.log 2>&1\"",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "fdroid release log build",
+			"type": "shell",
+			"command": "cmd /c \"set \\\"JAVA_HOME=C:\\Program Files\\Microsoft\\jdk-21.0.10.7-hotspot\\\" && set \\\"ANDROID_HOME=C:\\Users\\Administrator\\AppData\\Local\\Android\\Sdk\\\" && set \\\"PATH=%JAVA_HOME%\\bin;%PATH%\\\" && cd /d C:\\Users\\Administrator\\Meshtastic-Android && gradlew.bat assembleFdroidRelease --no-configuration-cache > release-build.log 2>&1\"",
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "fdroid release via cmd script",
+			"type": "shell",
+			"command": "cmd /c \"build_fdroid_release.cmd > release-build.log 2>&1\"",
+			"isBackground": true,
+			"group": "build"
+		},
+		{
+			"label": "snapshot release status",
+			"type": "shell",
+			"command": "Get-Date | Out-File 'release-status.log'; Get-Item 'release-build.log' | Select-Object Length,LastWriteTime | Format-List | Out-File 'release-status.log' -Append; if (Test-Path 'app/build/outputs/apk/fdroid/release') { Get-ChildItem 'app/build/outputs/apk/fdroid/release' -Filter *.apk | Select-Object FullName,Length,LastWriteTime | Format-Table -AutoSize | Out-File 'release-status.log' -Append } else { 'APK folder not created yet.' | Out-File 'release-status.log' -Append }",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "snapshot release status delayed",
+			"type": "shell",
+			"command": "Start-Sleep -Seconds 60; Get-Date | Out-File 'release-status.log'; Get-Item 'release-build.log' | Select-Object Length,LastWriteTime | Format-List | Out-File 'release-status.log' -Append; if (Test-Path 'app/build/outputs/apk/fdroid/release') { Get-ChildItem 'app/build/outputs/apk/fdroid/release' -Filter *.apk | Select-Object FullName,Length,LastWriteTime | Format-Table -AutoSize | Out-File 'release-status.log' -Append } else { 'APK folder not created yet.' | Out-File 'release-status.log' -Append }",
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "snapshot release status now",
+			"type": "shell",
+			"command": "Get-Date | Out-File 'release-status.log'; Get-Item 'release-build.log' | Select-Object Length,LastWriteTime | Format-List | Out-File 'release-status.log' -Append; if (Test-Path 'app/build/outputs/apk/fdroid/release') { Get-ChildItem 'app/build/outputs/apk/fdroid/release' -Filter *.apk | Select-Object FullName,Length,LastWriteTime | Format-Table -AutoSize | Out-File 'release-status.log' -Append } else { 'APK folder not created yet.' | Out-File 'release-status.log' -Append }",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

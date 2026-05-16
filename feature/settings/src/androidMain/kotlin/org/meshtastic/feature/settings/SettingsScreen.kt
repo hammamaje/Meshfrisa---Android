@@ -122,7 +122,7 @@ fun SettingsScreen(
                     val nodeName = (it.short_name ?: "").ifBlank { "node" }
                     val dateFormat = SimpleDateFormat("yyyyMMdd", Locale.getDefault())
                     val dateStr = dateFormat.format(nowMillis.toInstant().toDate())
-                    val fileName = "Meshtastic_${nodeName}_${dateStr}_nodeConfig.cfg"
+                    val fileName = "Meshfrisa_${nodeName}_${dateStr}_nodeConfig.cfg"
                     val intent =
                         Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                             addCategory(Intent.CATEGORY_OPENABLE)

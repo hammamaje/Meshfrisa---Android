@@ -141,7 +141,7 @@ class DesktopMeshServiceNotifications(private val notificationManager: Notificat
     override fun showClientNotification(clientNotification: ClientNotification) {
         notificationManager.dispatch(
             Notification(
-                title = "Meshtastic",
+                title = "Meshfrisa",
                 message = clientNotification.message,
                 category = Notification.Category.Alert,
                 id = clientNotification.toString().hashCode(),

@@ -88,7 +88,7 @@ fun PersistenceSection(
                 Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
                     type = "application/csv"
-                    putExtra(Intent.EXTRA_TITLE, "Meshtastic_rangetest_${nodeShortName}_$timestamp.csv")
+                    putExtra(Intent.EXTRA_TITLE, "Meshfrisa_rangetest_${nodeShortName}_$timestamp.csv")
                 }
             exportRangeTestLauncher.launch(intent)
         }
@@ -102,7 +102,7 @@ fun PersistenceSection(
                 Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
                     type = "application/csv"
-                    putExtra(Intent.EXTRA_TITLE, "Meshtastic_datalog_${nodeShortName}_$timestamp.csv")
+                    putExtra(Intent.EXTRA_TITLE, "Meshfrisa_datalog_${nodeShortName}_$timestamp.csv")
                 }
             exportDataLauncher.launch(intent)
         }

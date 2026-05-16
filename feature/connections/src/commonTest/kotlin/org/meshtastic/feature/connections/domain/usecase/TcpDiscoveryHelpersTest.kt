@@ -38,7 +38,7 @@ class TcpDiscoveryHelpersTest {
         val services =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic_abcd",
+                    name = "Meshfrisa_abcd",
                     hostAddress = "192.168.1.10",
                     port = 4403,
                     txt = mapOf("shortname" to "Mesh".encodeToByteArray(), "id" to "!abcd".encodeToByteArray()),
@@ -57,10 +57,10 @@ class TcpDiscoveryHelpersTest {
         val services =
             listOf(DiscoveredService(name = "TestDevice", hostAddress = "10.0.0.1", port = 4403, txt = emptyMap()))
 
-        val result = processTcpServices(services, emptyList(), defaultShortName = "Meshtastic")
+        val result = processTcpServices(services, emptyList(), defaultShortName = "Meshfrisa")
 
         result.size shouldBe 1
-        result[0].name shouldBe "Meshtastic"
+        result[0].name shouldBe "Meshfrisa"
     }
 
     @Test
@@ -68,7 +68,7 @@ class TcpDiscoveryHelpersTest {
         val services =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic_1234",
+                    name = "Meshfrisa_1234",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("shortname" to "Mesh".encodeToByteArray()),
@@ -87,7 +87,7 @@ class TcpDiscoveryHelpersTest {
         val services =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic_1234",
+                    name = "Meshfrisa_1234",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("shortname" to "Mesh".encodeToByteArray(), "id" to "!1234".encodeToByteArray()),
@@ -124,7 +124,7 @@ class TcpDiscoveryHelpersTest {
         val resolved =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic",
+                    name = "Meshfrisa",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("id" to "!1234".encodeToByteArray()),
@@ -147,7 +147,7 @@ class TcpDiscoveryHelpersTest {
         val resolved =
             listOf(
                 DiscoveredService(
-                    name = "Meshtastic",
+                    name = "Meshfrisa",
                     hostAddress = "192.168.1.50",
                     port = 4403,
                     txt = mapOf("id" to "!1234".encodeToByteArray()),
@@ -177,8 +177,8 @@ class TcpDiscoveryHelpersTest {
     @Test
     fun `buildRecentTcpEntries matches node by suffix`() {
         val node = TestDataFactory.createTestNode(num = 1, userId = "!test1234")
-        val recentAddresses = listOf(RecentAddress("tMeshtastic_1234", "Meshtastic_1234"))
-        val databaseManager = mock<DatabaseManager> { every { hasDatabaseFor("tMeshtastic_1234") } returns true }
+        val recentAddresses = listOf(RecentAddress("tMeshfrisa_1234", "Meshfrisa_1234"))
+        val databaseManager = mock<DatabaseManager> { every { hasDatabaseFor("tMeshfrisa_1234") } returns true }
 
         val result = buildRecentTcpEntries(recentAddresses, emptySet(), mapOf(1 to node), databaseManager)
 
